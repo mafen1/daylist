@@ -2,6 +2,8 @@
 
 Daylist — одностраничный список задач в двух режимах оформления. **Studio** сочетает тёплую палитру и оригинальную иллюстрацию. **Minimal** оставляет больше пространства для списка. В обоих режимах доступны одни и те же задачи.
 
+**[Live Demo](https://daylist-9s9.pages.dev/)**
+
 > **English** · Daylist is a browser-based to-do list with two appearances, status filters, undo, and local persistence.
 
 [![Checks](https://github.com/mafen1/daylist/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mafen1/daylist/actions/workflows/checks.yml)
@@ -112,6 +114,7 @@ npm run test:e2e
 
 - **Vitest и React Testing Library, 14 тестов.** Создание и нормализация, завершение и возврат, удаление и отмена, редактирование, фильтры и прогресс, запись и восстановление LocalStorage, пустой, повреждённый и будущий формат, общие данные и восстановление режима.
 - **Playwright, 6 проверок.** Три сценария на desktop и mobile. Проверяются операции жизненного цикла с перезагрузкой, сохранение оформления, длинный заголовок, загрузка ресурсов и ошибки консоли.
+- **Production.** Все шесть браузерных проверок прошли на публичном сайте Cloudflare Pages.
 - **Обзор интерфейса.** Studio на ширине 1440, 768 и 390 px, Minimal на 1440 px.
 
 ## CI/CD
