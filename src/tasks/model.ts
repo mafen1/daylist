@@ -57,7 +57,10 @@ export function taskReducer(state: TaskState, action: TaskAction): TaskState {
     case 'add': {
       const title = normalizeTitle(action.task.title);
       return title && !state.tasks.some((task) => task.id === action.task.id)
-        ? { ...state, tasks: [{ ...action.task, title }, ...state.tasks] }
+        ? {
+            tasks: [{ ...action.task, title }, ...state.tasks],
+            removed: state.removed ? { ...state.removed, index: state.removed.index + 1 } : null,
+          }
         : state;
     }
     case 'toggle':

@@ -518,11 +518,6 @@ h1 {
 .undo button:hover {
   background: var(--accent-soft);
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 150ms;
-}
-
 .day-panel {
   padding-top: 3px;
 }
@@ -662,7 +657,22 @@ h1 {
   [data-mode='minimal'] .progress {
     margin-top: 0;
   }
-  .mode-control svg {
+  .brand {
+    gap: 7px;
+    margin-inline: 3px;
+    font-size: 21px;
+  }
+  .brand-mark {
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+  }
+  [data-mode='studio'] .brand::after {
+    margin-left: -3px;
+    font-size: 7px;
+  }
+  .mode-control svg,
+  .progress h2 svg {
     display: none;
   }
   .progress {
@@ -697,6 +707,10 @@ h1 {
   .brand-mark {
     width: 32px;
     height: 32px;
+    flex-basis: 32px;
+  }
+  .progress h2 svg {
+    display: block;
   }
   .mode-control {
     grid-column: 2;
@@ -748,7 +762,7 @@ h1 {
   .landscape img {
     height: clamp(150px, 43vw, 210px);
     object-fit: cover;
-    object-position: center 57%;
+    object-position: center 14%;
   }
 }
 @media (max-width: 365px) {

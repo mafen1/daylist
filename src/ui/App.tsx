@@ -37,16 +37,24 @@ export function App() {
   const progress = getProgress(scopedTasks);
   const heading = view === 'today' ? 'Today' : 'All tasks';
 
-  function remove(task: Task) {
-    const update = () => {
-      flushSync(() => dispatch({ type: 'remove', id: task.id }));
-      undoButton.current?.focus();
-    };
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(update);
-    } else {
-      update();
+  function remove(task: Task, row: HTMLLIElement | null) {
+    const nextRows: { element: Element; top: number }[] = [];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let element = row?.nextElementSibling; element; element = element.nextElementSibling) {
+        nextRows.push({ element, top: element.getBoundingClientRect().top });
+      }
     }
+
+    flushSync(() => dispatch({ type: 'remove', id: task.id }));
+
+    for (const { element, top } of nextRows) {
+      const offset = top - element.getBoundingClientRect().top;
+      element.animate([{ translate: `0 ${offset}px` }, { translate: '0 0' }], {
+        duration: 150,
+        easing: 'ease-out',
+      });
+    }
+    undoButton.current?.focus();
   }
 
   function addTask() {

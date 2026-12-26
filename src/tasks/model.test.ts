@@ -40,6 +40,9 @@ describe('task model', () => {
     expect(removed.tasks).toEqual([today]);
     expect(taskReducer(removed, { type: 'undo' })).toEqual(initial);
     expect(taskReducer(initial, { type: 'undo' })).toBe(initial);
+    const newest = { ...today, id: 'three' };
+    const added = taskReducer(removed, { type: 'add', task: newest });
+    expect(taskReducer(added, { type: 'undo' }).tasks).toEqual([newest, today, older]);
   });
 
   it('scopes Today in local time and filters each status', () => {

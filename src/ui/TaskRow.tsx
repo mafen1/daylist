@@ -10,7 +10,7 @@ export function TaskRow({
 }: {
   task: Task;
   dispatch: (action: TaskAction) => void;
-  remove: (task: Task) => void;
+  remove: (task: Task, row: HTMLLIElement | null) => void;
 }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(task.title);
@@ -105,7 +105,7 @@ export function TaskRow({
         className="icon-button delete-button"
         aria-label={`Delete: ${task.title}`}
         title="Delete task"
-        onClick={() => remove(task)}
+        onClick={(event) => remove(task, event.currentTarget.closest('li'))}
       >
         <Trash2 size={16} aria-hidden />
       </button>
