@@ -43,6 +43,17 @@ describe('Daylist UI', () => {
     expect(screen.getByRole('checkbox', { name: 'One task' })).toBeInTheDocument();
   });
 
+  it('persists switching back to Studio even if the task list stays empty', async () => {
+    const user = userEvent.setup();
+    const app = render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Minimal' }));
+    await user.click(screen.getByRole('button', { name: 'Studio' }));
+    app.unmount();
+
+    render(<App />);
+    expect(screen.getByRole('button', { name: 'Studio' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('keeps older tasks in All tasks and supports editing', async () => {
     const user = userEvent.setup();
     writeWorkspace(

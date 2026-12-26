@@ -13,8 +13,6 @@ export function useWorkspace() {
 
   useEffect(() => {
     if (initial.issue === 'unsupported' || initial.issue === 'unavailable') return;
-    if (initial.issue === null && initial.data.tasks === state.tasks && initial.data.mode === mode)
-      return;
     setWriteFailed(!writeWorkspace(getStorage, state.tasks, mode));
   }, [initial, state.tasks, mode]);
 
